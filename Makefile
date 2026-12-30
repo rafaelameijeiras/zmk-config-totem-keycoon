@@ -10,17 +10,18 @@ DOCKER_RUN := docker run --rm \
 
 WORKSPACE_DIRS := .west zmk zephyr modules bootloader tools optional
 
-BOARD := xiao_ble
+BOARD := xiao_ble//zmk
 SNIPPET := studio-rpc-usb-uart
 FIRMWARE_DIR := firmware
 
-.PHONY: all update left right clean pristine flash help fix-perms rebuild
+.PHONY: all update left right reset clean pristine flash help fix-perms rebuild
 
 help:
 	@echo "Targets:"
 	@echo "  all       - build left and right (default)"
 	@echo "  left      - build totem_left only"
 	@echo "  right     - build totem_right only"
+	@echo "  reset     - build settings_reset (wipes bonds and settings)"
 	@echo "  rebuild   - clean and build both halves"
 	@echo "  update    - initialize or update west workspace (ZMK, Zephyr, modules)"
 	@echo "  flash     - print instructions to flash the .uf2 files"
@@ -45,6 +46,11 @@ right:
 	@mkdir -p $(FIRMWARE_DIR)
 	$(DOCKER_RUN) bash -c "if [ ! -d .west ] || [ ! -d zmk ] || [ ! -d zephyr ]; then west init -l config; fi; west update; west zephyr-export; chmod -R a+rwX $(WORKSPACE_DIRS) 2>/dev/null || true; west build -s zmk/app -b $(BOARD) -S $(SNIPPET) -d /tmp/build/totem_right -- -DSHIELD=totem_right -DZMK_CONFIG=$(WORKSPACE)/config && cp /tmp/build/totem_right/zephyr/zmk.uf2 $(WORKSPACE)/firmware/totem_right.uf2 && chmod 666 $(WORKSPACE)/firmware/totem_right.uf2"
 	@echo "Built $(FIRMWARE_DIR)/totem_right.uf2"
+
+reset:
+	@mkdir -p $(FIRMWARE_DIR)
+	$(DOCKER_RUN) bash -c "if [ ! -d .west ] || [ ! -d zmk ] || [ ! -d zephyr ]; then west init -l config; fi; west update; west zephyr-export; chmod -R a+rwX $(WORKSPACE_DIRS) 2>/dev/null || true; west build -s zmk/app -b $(BOARD) -d /tmp/build/settings_reset -- -DSHIELD=settings_reset -DZMK_CONFIG=$(WORKSPACE)/config && cp /tmp/build/settings_reset/zephyr/zmk.uf2 $(WORKSPACE)/firmware/settings_reset.uf2 && chmod 666 $(WORKSPACE)/firmware/settings_reset.uf2"
+	@echo "Built $(FIRMWARE_DIR)/settings_reset.uf2"
 
 flash: all
 	@echo ""

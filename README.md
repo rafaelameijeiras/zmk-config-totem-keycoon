@@ -23,6 +23,7 @@ This is the URL provided by the seller: https://suns-shave-80u.craft.me/NDKH6lhu
 ```bash
 make update    # downloads ZMK + Zephyr + modules (once, ~5 min)
 make all       # builds both halves
+make reset     # builds settings_reset.uf2 (wipes bonds and settings)
 ls firmware/   # your .uf2 files are ready
 ```
 
