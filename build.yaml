@@ -24,4 +24,6 @@ include:
     snippet: studio-rpc-usb-uart
   - board: xiao_ble//zmk
     shield: totem_right
-# there is no settingsreset (needed) for the XIAO
+  # flash on both halves to wipe all stored bonds and settings
+  - board: xiao_ble//zmk
+    shield: settings_reset
