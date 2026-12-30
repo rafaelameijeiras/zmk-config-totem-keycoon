@@ -119,7 +119,7 @@
 
         nav {
             bindings = <
-        &kp CAPS   &trans     &trans     &trans     &trans    &trans    &kp PG_DN  &kp PG_UP  &trans     &kp LS(PRINTSCREEN)
+        &kp CAPS   &trans     &trans     &trans     &trans    &trans    &kp PG_DN  &kp PG_UP  &trans     &kp PRINTSCREEN
         &kp RGUI   &kp LALT   &kp LSHFT  &kp LCTRL  &trans    &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &kp BSPC
 &trans  &kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &trans    &kp HOME  &trans     &trans     &kp END    &kp DEL              &trans
                               &trans     &trans     &trans    &trans    &trans     &trans
