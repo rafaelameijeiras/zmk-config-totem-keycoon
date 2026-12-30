@@ -142,6 +142,20 @@ If you don't use Studio, you can remove it to free up ~30 KB of flash:
 
 ## Troubleshooting
 
+### Bluetooth pairing always fails on one computer (but works on others)
+
+Symptoms: the computer sees `TOTEM`, but pairing ends with `org.bluez.Error.AuthenticationFailed`, even after `BT_CLR` on every profile. In a `sudo btmon` capture, the keyboard answers `SMP: Pairing Failed` with `Reason: Authentication requirements (0x03)`.
+
+Likely cause: the keyboard still stores an old bond for that computer's Bluetooth address that no profile points to. `BT_CLR` only removes bonds assigned to a profile, so it cannot reach it. Wipe the keyboard with `settings_reset`:
+
+> This deletes **all** pairings and any keymap change made with ZMK Studio that is not in `config/totem.keymap`.
+
+1. Get the three `.uf2` files: `make all reset`, or download them from GitHub Actions.
+2. On **each half**: connect it over USB, double-press reset and copy `settings_reset.uf2` to the drive that appears.
+3. On **each half** again: copy its own firmware (`totem_left.uf2` or `totem_right.uf2`).
+4. Turn both halves on and press reset on both at the same time, so they find each other.
+5. On the computer, remove the old `TOTEM` entry, unplug the USB cable, pick a profile and pair again.
+
 ### Build fails with `Could not find ZephyrConfig.cmake`
 
 You're missing `west zephyr-export`. The Makefile runs it for you, but if you build manually add it:
